@@ -1,0 +1,15 @@
+{
+    "folders": [
+        {
+            "path": "."
+        },
+        {
+            "path": "../Core"
+        }
+    ],
+    "settings": {
+        "EIDE.ARM.ARMCC5.InstallDirectory": "D:\\Keil_v5\\ARM\\ARMCC",
+        "EIDE.ARM.ARMCC6.InstallDirectory": "D:\\Keil_v5\\ARM\\ARMCLANG"
+    },
+    "extensions": {}
+}

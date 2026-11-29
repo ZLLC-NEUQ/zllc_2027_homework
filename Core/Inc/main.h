@@ -7,7 +7,7 @@
   ******************************************************************************
   * @attention
   *
-  * Copyright (c) 2024 STMicroelectronics.
+  * Copyright (c) 2026 STMicroelectronics.
   * All rights reserved.
   *
   * This software is licensed under terms that can be found in the LICENSE file
@@ -57,18 +57,6 @@ void Error_Handler(void);
 /* USER CODE END EFP */
 
 /* Private defines -----------------------------------------------------------*/
-#define VCC_5V_Pin GPIO_PIN_15
-#define VCC_5V_GPIO_Port GPIOC
-#define CS1_ACCEL_Pin GPIO_PIN_0
-#define CS1_ACCEL_GPIO_Port GPIOC
-#define CS1_GYRO_Pin GPIO_PIN_3
-#define CS1_GYRO_GPIO_Port GPIOC
-#define INT1_ACCEL_Pin GPIO_PIN_10
-#define INT1_ACCEL_GPIO_Port GPIOE
-#define INT1_ACCEL_EXTI_IRQn EXTI15_10_IRQn
-#define INT1_GYRO_Pin GPIO_PIN_12
-#define INT1_GYRO_GPIO_Port GPIOE
-#define INT1_GYRO_EXTI_IRQn EXTI15_10_IRQn
 
 /* USER CODE BEGIN Private defines */
 

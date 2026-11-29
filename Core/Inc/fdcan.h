@@ -7,7 +7,7 @@
   ******************************************************************************
   * @attention
   *
-  * Copyright (c) 2024 STMicroelectronics.
+  * Copyright (c) 2026 STMicroelectronics.
   * All rights reserved.
   *
   * This software is licensed under terms that can be found in the LICENSE file
@@ -32,19 +32,19 @@ extern "C" {
 
 /* USER CODE END Includes */
 
-extern FDCAN_HandleTypeDef hfdcan1;
-
-extern FDCAN_HandleTypeDef hfdcan2;
-
-extern FDCAN_HandleTypeDef hfdcan3;
-
 /* USER CODE BEGIN Private defines */
-
+typedef struct
+{
+    uint16_t ecd;
+    int16_t speed_rpm;
+    int16_t given_current;
+    uint8_t temperate;
+    int16_t last_ecd;
+} motor_measure_t;
 /* USER CODE END Private defines */
-
+extern FDCAN_HandleTypeDef hfdcan1;
+extern motor_measure_t motor_chassis[7];
 void MX_FDCAN1_Init(void);
-void MX_FDCAN2_Init(void);
-void MX_FDCAN3_Init(void);
 
 /* USER CODE BEGIN Prototypes */
 
