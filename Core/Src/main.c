@@ -23,6 +23,8 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include "can.h"
+#include "pidan.h"
+#include "math.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -44,12 +46,22 @@
 FDCAN_HandleTypeDef hfdcan1;
 
 /* USER CODE BEGIN PV */
-volatile int16_t motor_command = 2000;
+int16_t V=0;
+int16_t Vjisuan=0;
+PIDAN pidnan = {0};
+PIDAN pidV = {0};
+volatile int16_t motor_command =0;
 
 volatile uint32_t can_send_count = 0;
 volatile uint32_t can_receive_count = 0;
 volatile CAN_Status can_last_send_status = CAN_STATUS_ERROR;
-
+uint32_t now=0;
+uint32_t past=0;
+uint32_t nowB=0;
+uint32_t nowc=0;
+uint32_t pastB=0;
+int Vwish=0;
+float Awish=0;
 Receive_t motor1_feedback = {0};
 
 /* USER CODE END PV */
@@ -97,6 +109,9 @@ int main(void)
   MX_GPIO_Init();
   MX_FDCAN1_Init();
   /* USER CODE BEGIN 2 */
+ motor_command =(V*25000)/(13.33*24);
+  PID_Init(&pidnan, 0.032f, 0.0f, 0.015f, 50.0f); 
+  PID_Init(&pidV, 10.0f, 0.05f, 0.2f, 25000.0f); 
 if (CAN_AppInit() != CAN_STATUS_OK)
 {
     Error_Handler();
@@ -114,19 +129,18 @@ uint32_t last_motor_tick = 0;
 	  uint8_t tx_data[8] = {0};
       uint8_t rx_data[8] = {0};
       uint32_t rx_id = 0;
+
       uint8_t rx_length = 0;
 
-/* 电机 ID 1：控制值放在前两个字节，大端格式 */
-tx_data[0] = (uint8_t)((uint16_t)motor_command >> 8);
-tx_data[1] = (uint8_t)((uint16_t)motor_command & 0xFFU);
+tx_data[2] = (uint8_t)((uint16_t)motor_command >> 8);
+tx_data[3] = (uint8_t)((uint16_t)motor_command & 0xFFU);
 
-/* 每 1 ms 发送一次 GM6020 控制帧 */
 if ((HAL_GetTick() - last_motor_tick) >= 1U)
 {
     last_motor_tick = HAL_GetTick();
 
     can_last_send_status =
-        CAN_SendStd(0x1FFU, tx_data, 8U);
+        CAN_SendStd(0x1FEU, tx_data, 8U);
 
     if (can_last_send_status == CAN_STATUS_OK)
     {
@@ -134,11 +148,11 @@ if ((HAL_GetTick() - last_motor_tick) >= 1U)
     }
 }
 
-/* 读取 FIFO 中的所有反馈 */
+
 while (CAN_ReadStd(&rx_id, rx_data, &rx_length) == CAN_STATUS_OK)
 {
 
-    if (rx_id == 0x1FFU && rx_length == 8U)
+    if (rx_id == 0x206 && rx_length == 8U)
     {
      motor1_feedback.mechanical_angle =
     (uint16_t)(((uint16_t)rx_data[0] << 8) |
@@ -155,9 +169,52 @@ motor1_feedback.current =
 motor1_feedback.temperature = rx_data[6];
 
         can_receive_count++;
+        nowc=HAL_GetTick();
     }
+if(HAL_GetTick()-nowc>=1000)
+{
+motor_command=0;
 }
+}
+now=HAL_GetTick();
+  if(now-past>=10)
+{
+    Awish = 1000.0f;
+
+    past = HAL_GetTick();
+
+  
+    float nowangle =
+        (float)motor1_feedback.mechanical_angle;
+
+  
+    float anglerror = Awish - nowangle;
+
+    if (anglerror > 4096.0f)
+    {
+        anglerror -= 8192.0f;
+    }
+    else if (anglerror < -4096.0f)
+    {
+        anglerror += 8192.0f;
+    }
+
+   
+    float anglezuiduan =
+        nowangle + anglerror;
+
+   Vjisuan=PID_Position_Calc(&pidnan, anglezuiduan ,nowangle);
+   
+   nowB=HAL_GetTick();
   }
+  nowB=HAL_GetTick();
+  
+  if(nowB-pastB>=1)
+  { pastB=HAL_GetTick();
+  motor_command=PID_Position_Calc(&pidV, Vjisuan, motor1_feedback.speed);
+  }
+}
+
   /* USER CODE END 3 */
 }
 

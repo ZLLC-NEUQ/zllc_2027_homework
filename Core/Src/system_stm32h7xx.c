@@ -178,9 +178,10 @@ void SystemInit (void)
 #endif /* DATA_IN_D2_SRAM */
 
   /* FPU settings ------------------------------------------------------------*/
-  #if (__FPU_PRESENT == 1) && (__FPU_USED == 1)
-    SCB->CPACR |= ((3UL << (10*2))|(3UL << (11*2)));  /* set CP10 and CP11 Full Access */
-  #endif
+ SCB->CPACR |= ((3UL << (10U * 2U)) |
+               (3UL << (11U * 2U)));
+__DSB();
+__ISB();
   /* Reset the RCC clock configuration to the default reset state ------------*/
 
    /* Increasing the CPU frequency */
