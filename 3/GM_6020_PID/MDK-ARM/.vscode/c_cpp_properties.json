@@ -1,0 +1,31 @@
+{
+    "configurations": [
+        {
+            "name": "STM32H723",
+            "includePath": [
+                "${workspaceFolder}/../Core/Inc",
+                "${workspaceFolder}/../Drivers/STM32H7xx_HAL_Driver/Inc",
+                "${workspaceFolder}/../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy",
+                "${workspaceFolder}/../Drivers/CMSIS/Device/ST/STM32H7xx/Include",
+                "${workspaceFolder}/../Drivers/CMSIS/Include"
+            ],
+            "defines": [
+                "USE_PWR_LDO_SUPPLY",
+                "USE_HAL_DRIVER",
+                "STM32H723xx"
+            ],
+            "cStandard": "c11",
+            "cppStandard": "c++17",
+            "intelliSenseMode": "gcc-arm",
+            "compilerPath": "C:/Users/Miracle/.eide/tools/gcc_arm/bin/arm-none-eabi-gcc.exe",
+            "browse": {
+                "path": [
+                    "${workspaceFolder}/../Core",
+                    "${workspaceFolder}/../Drivers"
+                ],
+                "limitSymbolsToIncludedHeaders": true
+            }
+        }
+    ],
+    "version": 4
+}
