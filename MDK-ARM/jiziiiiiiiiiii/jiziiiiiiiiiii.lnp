@@ -1,6 +1,7 @@
 --cpu Cortex-M7.fp.dp
 "jiziiiiiiiiiii\startup_stm32h723xx.o"
 "jiziiiiiiiiiii\can.o"
+"jiziiiiiiiiiii\pidan.o"
 "jiziiiiiiiiiii\main.o"
 "jiziiiiiiiiiii\stm32h7xx_it.o"
 "jiziiiiiiiiiii\stm32h7xx_hal_msp.o"

@@ -34,3 +34,4 @@ jiziiiiiiiiiii\main.o: ../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_i2c_ex.
 jiziiiiiiiiiii\main.o: ../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_pwr.h
 jiziiiiiiiiiii\main.o: ../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_pwr_ex.h
 jiziiiiiiiiiii\main.o: ../Core/Inc/can.h
+jiziiiiiiiiiii\main.o: ../Core/Inc/pidan.h
