@@ -1,0 +1,25 @@
+# ---- Keil MDK：器件支持包 / 构建输出 / 用户界面文件（任意层级）----
+.pack/
+.cmsis/
+**/MDK-ARM/PID/
+RTE/
+*.uvguix.*
+*.dep
+*.crf
+*.o
+*.d
+*.axf
+*.hex
+*.map
+*.lst
+*.lnp
+*.bak
+*.scr
+*.iex
+
+# ---- EIDE ----
+.eide/
+build/
+
+# ---- 编辑器 ----
+.vscode/
