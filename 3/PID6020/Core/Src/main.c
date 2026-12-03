@@ -84,7 +84,8 @@ float speed_d=0.0f;
 float angle_fil_d=0.0f;
 float speed_fil_d=0.0f;
 float speed_ref=0.0f;
-
+float ff = 0.0f;
+float alpha=0.0f;
 
 volatile uint32_t tick=0;
 uint32_t send_cnt = 0;
@@ -133,6 +134,8 @@ void HAL_FDCAN_RxFifo0Callback(FDCAN_HandleTypeDef*hfdcan, uint32_t RxFifo0ITs)
 	}
 	
 }
+
+int test1=0;
 void set_GM6020_current(FDCAN_HandleTypeDef*hfdcan1,int16_t v1)
 {
   FDCAN_TxHeaderTypeDef TxHeader;
@@ -150,6 +153,7 @@ void set_GM6020_current(FDCAN_HandleTypeDef*hfdcan1,int16_t v1)
   
   Txdata[0]=((uint16_t)v1>>8);
   Txdata[1]=((uint16_t)v1)&(0xFF);
+  test1 = v1;
 
   
 
@@ -257,7 +261,7 @@ if(HAL_FDCAN_Start(&hfdcan1))
   Error_Handler();
 }
  pid_init(&angle_t,2,0,0,0,320);
- pid_init(&speed_t,2,0.001,0,300,8000);
+ pid_init(&speed_t,4,0,0,8000,8000);
 
   /* USER CODE END 2 */
 
@@ -273,21 +277,34 @@ if(HAL_FDCAN_Start(&hfdcan1))
       tick=HAL_GetTick();
       
       angle_fil_d=lpf((float)rx_6020_feedback_t.angle, &angle_fil_d,0.1);
-      speed_fil_d=lpf((float)rx_6020_feedback_t.speed, &speed_fil_d,0.1);
+      speed_fil_d=lpf((float)rx_6020_feedback_t.speed, &speed_fil_d,alpha);
 
-      if(angle_synced == 0 && rx_6020_feedback_t.id == 0x205)
+     /* if(angle_synced == 0 && rx_6020_feedback_t.id == 0x205)
     {
-    target_angle = (float)rx_6020_feedback_t.angle;   /* 上电先对齐 */
+    target_angle = (float)rx_6020_feedback_t.angle;   
     angle_synced = 1;
     }
 
       angle_err=target_angle-angle_fil_d;
       if (angle_err >  4096.0f) angle_err -= 8192.0f;
       if (angle_err < -4096.0f) angle_err += 8192.0f;
-      speed_ref=pid_calc(&angle_t,angle_err,0);
+      speed_ref=pid_calc(&angle_t,angle_err,0);*/
+
+      pid_calc(&speed_t,target_speed,speed_fil_d);
+    
+
+if (fabsf(speed_fil_d) > 10.0f)         
+{
+    ff = 300.0f * ((speed_fil_d > 0.0f) ? 1.0f : -1.0f);
+}
+else if (fabsf(target_speed) > 1.0f)    
+{
+    ff = 500.0f * ((target_speed > 0.0f) ? 1.0f : -1.0f);
+}
 
 
-      pid_calc(&speed_t,speed_ref,speed_fil_d);
+
+      
       set_GM6020_current(&hfdcan1,speed_t.output);
 
     }
