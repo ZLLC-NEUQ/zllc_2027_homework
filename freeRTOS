@@ -1,0 +1,21 @@
+1. 任务创建  CUBE MX进行配置 
+                            （FREEROTS->CMSIS_V1)    
+                            Task and Queues-> Tasks->Add.
+                            （可以  As weak/As exteral 自己定义函数或者重定义）
+                            可配置 Stack Size  以及Priority（优先级）
+                            {高优先级可以在低优先级排队(还是啥玩意）时，能插队，好像也能把运行的任务给踹了。
+
+            创建文件之后     把写的程序放在那个创建的任务里面就行了（大概吧）
+
+2. 队列 (能防止少东西，还有丢东西）      CUBE MX 创建    
+                           Task and Queues-> Queues->Add.
+                           配置Queue size (队列大小）  Item Size(排着的数据啥类型）
+               完事之后    
+                          在发送处和接收出都调用两个函数（此处省略osMsaasgeQueuePut(Get))
+                          
+3.二进制信号量   （（我觉得就是只有一个长度的队列），就是传输个信号）   {队列 mini)
+3.计数信号量     （我觉得就是能累计次数的二进制信号量              { 队列 mini pro)
+ 互斥锁         就是能让第优先级的事务拿到互斥锁的时候优先级能升级为另一个要拿互斥锁的事务的优先级，防止被别的不用互斥锁的小事（比这个大）
+ 踹了{level uP OvO},并且会在结束后回到正常的优先级{level down OAO};
+
+                             
