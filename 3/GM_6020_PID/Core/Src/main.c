@@ -104,7 +104,7 @@ int main(void)
   MX_FDCAN1_Init();
   /* USER CODE BEGIN 2 */
   if(motor_6020_init() != 0) {Error_Handler();}
-  pid_init(&s_pid,30.0f, 5.0f, 0.0f, 8000.0f, 30000.0f, 3000.0f);
+  pid_init(&s_pid,45.0f, 7.5f, 0.0f, 8000.0f, 2800.0f, 3000.0f);//速度环kd=0
   /* USER CODE END 2 */
 
   /* Infinite loop */

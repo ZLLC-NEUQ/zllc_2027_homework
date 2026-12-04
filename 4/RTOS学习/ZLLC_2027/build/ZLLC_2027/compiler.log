@@ -1,0 +1,24 @@
+>>> info
+
+Compiler Full Name: ARMCLANG 6
+Compiler Version: 
+Builder Mode: Incremental
+The amount of C files: 0
+The amount of C++ files: 1
+The amount of Asm files: 0
+
+>>> prebuild
+
+
+
+>>> cc
+
+
+
+>>> ld
+
+Program Size: Code=193196 RO-data=8236 RW-data=1424 ZI-data=155608  
+
+
+>>> postbuild
+
