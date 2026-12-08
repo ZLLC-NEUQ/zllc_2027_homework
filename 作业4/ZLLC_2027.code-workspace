@@ -1,0 +1,59 @@
+{
+    "folders": [
+        {
+            "path": "."
+        }
+    ],
+    "settings": {
+        "terminal.integrated.shellIntegration.enabled": false,
+        "clangd.path": "C:/Tools/clangd/clangd_23.1.0/bin/clangd.exe",
+        "clangd.arguments": [
+            "--header-insertion=never",
+            "--query-driver=D:/keil_v5/ARM/ARMCLANG/bin/armclang.exe"
+        ],
+        "files.autoGuessEncoding": true,
+        "C_Cpp.default.configurationProvider": "",
+        "C_Cpp.intelliSenseEngine": "disabled",
+        "C_Cpp.errorSquiggles": "disabled",
+        "C_Cpp.exclusionPolicy": "checkFilesAndFolders",
+        "C_Cpp.files.exclude": {
+            "**/Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_1.c": true,
+            "**/Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_2.c": true,
+            "**/Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_3.c": true,
+            "**/Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_5.c": true
+        },
+        "files.associations": {
+            ".eideignore": "ignore",
+            "*.a51": "a51",
+            "*.h": "cpp",
+            "*.inc": "cpp",
+            "*.c": "c",
+            "*.hxx": "cpp",
+            "*.hpp": "cpp",
+            "*.c++": "cpp",
+            "*.cpp": "cpp",
+            "*.cxx": "cpp",
+            "*.cc": "cpp"
+        },
+        "[yaml]": {
+            "editor.insertSpaces": true,
+            "editor.tabSize": 4,
+            "editor.autoIndent": "advanced"
+        }
+    },
+    "extensions": {
+        "recommendations": [
+            "cl.eide",
+            "keroc.hex-fmt",
+            "xiaoyongdong.srecord",
+            "hars.cppsnippets",
+            "zixuanwang.linkerscript",
+            "redhat.vscode-yaml",
+            "IBM.output-colorizer",
+            "cschlosser.doxdocgen",
+            "ms-vscode.vscode-serial-monitor",
+            "dan-c-underwood.arm",
+            "marus25.cortex-debug"
+        ]
+    }
+}
